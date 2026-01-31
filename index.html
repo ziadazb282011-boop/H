@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Space Shooter: Legendary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-ui" style="display: none;">
+        <div id="ui-top">
+            <div id="score-txt">النقاط: 0</div>
+            <div id="coins-txt">💰: 0</div>
+        </div>
+        <div class="health-container">
+            <div id="health-fill"></div>
+        </div>
+    </div>
+
+    <div id="startScreen" class="overlay">
+        <h1 id="main-title">AWESOME<br>GAME</h1>
+        <button class="menu-btn" onclick="startGame()">PLAY</button>
+        <button class="menu-btn" onclick="toggleShop()">SHOP</button>
+        <button class="menu-btn" onclick="toggleSettings()">OPTIONS</button>
+
+        <div id="shopBox" style="display: none;">
+            <h2 style="color: #f39c12;">المتجر 💰 <span id="shop-coins">0</span></h2>
+            <div class="shop-items">
+                <div class="item" onclick="selectPlane('default')">
+                    <img src="plane.png" width="45">
+                    <p>أساسي</p>
+                </div>
+                <div class="item legendary" onclick="buyLegendary()">
+                    <img src="legendary_plane.png" width="55">
+                    <p>أسطورية<br><span id="leg-price">5000 💰</span></p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="toggleShop()">BACK</button>
+        </div>
+
+        <div id="settingsBox" style="display: none;">
+            <h3>الإعدادات</h3>
+            <div class="setting-row">
+                <span>الصوت:</span>
+                <button onclick="toggleMute()" id="mute-btn">كتم</button>
+            </div>
+            <button class="close-btn" onclick="toggleSettings()">OK</button>
+        </div>
+    </div>
+
+    <div id="gameOver" class="overlay" style="display: none;">
+        <h1>تحطمت!</h1>
+        <button class="menu-btn" onclick="location.reload()">RESTART</button>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <script src="game.js"></script>
+</body>
+</html>
